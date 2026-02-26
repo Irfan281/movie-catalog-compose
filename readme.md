@@ -43,6 +43,13 @@ app/src/main/java/com/example/moviecatalogcompose/
 └── MainActivity.kt      # Main activity with navigation setup
 ```
 
+## Requirements
+
+- **Android Studio**: Ladybug (2024.2.1) or newer
+- **JDK**: 17 or higher
+- **Android SDK**: API 36
+- **Minimum Android Version**: API 24 (Android 7.0)
+
 ## Setup Instructions
 
 ### 1. Get TMDB API Key
@@ -54,19 +61,41 @@ app/src/main/java/com/example/moviecatalogcompose/
 
 ### 2. Configure API Key
 
-Open `app/build.gradle.kts` and replace `YOUR_TMDB_API_KEY` with your actual API key:
+1. Copy the example secrets file:
+   ```bash
+   cp secrets.properties.example secrets.properties
+   ```
 
-```kotlin
-buildConfigField("String", "TMDB_API_KEY", "\"your_actual_api_key_here\"")
-```
+2. Open `secrets.properties` and add your TMDB API key:
+   ```properties
+   tmdb_api_key=your_actual_api_key_here
+   ```
+
+> **Note:** `secrets.properties` is gitignored - your API key will NOT be committed to version control. The `secrets.properties.example` file is committed as a template for other developers.
 
 ### 3. Build and Run
 
+#### Option A: Command Line
+
 ```bash
+# 1. Make sure you have the secrets.properties file created
+cat secrets.properties
+
+# 2. Build the debug APK
 ./gradlew assembleDebug
+
+# 3. Install to connected device/emulator
+./gradlew installDebug
 ```
 
-Or open the project in Android Studio and run the app.
+#### Option B: Android Studio
+
+1. Open the project in Android Studio
+2. Wait for Gradle sync to complete
+3. Select your device/emulator from the dropdown
+4. Click **Run** (▶️) or press `Shift+F10`
+
+> **Note:** If you see "API key not configured" errors, make sure you've created the `secrets.properties` file with your TMDB API key.
 
 ## Screenshots
 
@@ -82,6 +111,22 @@ Or open the project in Android Studio and run the app.
 ## API Reference
 
 This app uses [The Movie Database (TMDB) API](https://developers.themoviedb.org/3).
+
+## Troubleshooting
+
+### "API key is invalid" error
+- Make sure you've created `secrets.properties` file in the project root
+- Verify the API key format: `tmdb_api_key=your_key_here` (no quotes)
+- Check that you copied the entire API key from TMDB
+
+### "secrets.properties file not found" error
+- Create the file: `cp secrets.properties.example secrets.properties`
+- Add your API key to the file
+
+### Gradle sync fails
+- Make sure you're using JDK 17: `java -version`
+- Try: `File → Invalidate Caches / Restart` in Android Studio
+- Or run: `./gradlew clean build`
 
 ## License
 

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -20,8 +22,17 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // TMDB API Key - Replace with your actual API key
-        buildConfigField("String", "TMDB_API_KEY", "\"YOUR_TMDB_API_KEY_HERE\"")
+        // Load API keys from secrets.properties (gitignored)
+        val secretsProperties = rootProject.file("secrets.properties")
+        val tmdbApiKey = if (secretsProperties.exists()) {
+            val properties = Properties()
+            secretsProperties.inputStream().use { properties.load(it) }
+            properties.getProperty("tmdb_api_key", "")
+        } else {
+            ""
+        }
+        
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
         buildConfigField("String", "TMDB_BASE_URL", "\"https://api.themoviedb.org/3/\"")
         buildConfigField("String", "TMDB_IMAGE_BASE_URL", "\"https://image.tmdb.org/t/p/w500\"")
     }
