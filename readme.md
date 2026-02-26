@@ -70,7 +70,14 @@ Or open the project in Android Studio and run the app.
 
 ## Screenshots
 
-(Coming soon)
+| Home Screen | Movie Detail | Favorites |
+|:-----------:|:------------:|:---------:|
+| ![Home](screenshots/home.png) | ![Detail](screenshots/detail.png) | ![Favorites](screenshots/favorites.png) |
+
+> **Note:** Add your screenshots to the `screenshots/` folder with the filenames:
+> - `home.png` - Home screen with movie categories
+> - `detail.png` - Movie detail screen
+> - `favorites.png` - Favorites screen
 
 ## API Reference
 
